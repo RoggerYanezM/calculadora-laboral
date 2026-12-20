@@ -226,7 +226,7 @@ footer{padding:4px 0 44px;color:var(--slate);font-size:.85rem}
 
   function linea(titulo, monto, formula, calculo) {
     return '<div class="linea"><span>' + titulo + '</span><span class="puntos"></span><span class="monto">' + fmt(monto) + '</span></div>' +
-           '<p class="detalle">' + formula + '<b>' + calculo + '</b></p>';
+           '<p class="detalle">' + formula + '<b>' + calculo + '</b>' + (explica ? '<span>' + explica + '</span>' : '') + '</p>';
   }
 
   $("form").addEventListener("submit", function (e) {
@@ -278,9 +278,12 @@ footer{padding:4px 0 44px;color:var(--slate);font-size:.85rem}
         "Sueldo básico + asignación familiar + (variables ÷ 6)",
         fmt(sueldo) + " + " + fmt(asigVal) + " + " + (usaVar ? "(" + fmt(varTotal) + " ÷ 6)" : fmt(0)) + " = " + fmt(remu));
 
-      html += linea(n++ + ". Gratificación" + (regimen === "pequena" ? " completa" : ""), gratBase,
+     html += linea(n++ + ". Gratificación" + (regimen === "pequena" ? " completa" : ""), gratBase,
         "Remuneración computable ÷ 6 × meses completos",
-        fmt(remu) + " ÷ 6 × " + meses + " = " + fmt(gratBase));
+        fmt(remu) + " ÷ 6 × " + meses + " = " + fmt(gratBase),
+        meses === 6
+          ? "Trabajaste los 6 meses del semestre, así que te corresponde una remuneración completa."
+          : "Trabajaste " + meses + " de 6 meses, así que te corresponde " + meses + "/6 de tu remuneración computable.");
 
       if (regimen === "pequena") {
         html += linea(n++ + ". Gratificación en pequeña empresa", grat,
