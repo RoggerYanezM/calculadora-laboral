@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora de gratificación en Perú 2026: julio y diciembre, paso a paso</title>
 <meta name="description" content="Calcula tu gratificación de julio o diciembre en Perú con la bonificación extraordinaria de 9% (EsSalud) o 6.75% (EPS). Ves la fórmula con tus propios números. Gratis.">
-<!-- IMPORTANTE: cambia esta URL por la dirección real de tu página cuando la publiques -->
 <link rel="canonical" href="https://roggeryanezm.github.io/calculadora-laboral/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PE">
@@ -73,6 +72,7 @@ input[type=number],select{width:100%;padding:11px 12px;font:inherit;color:var(--
 .monto{font-variant-numeric:tabular-nums;white-space:nowrap}
 .detalle{margin:2px 0 18px;color:var(--slate);font-size:.88rem}
 .detalle b{display:block;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600;margin-top:2px;overflow-wrap:anywhere}
+.detalle span{display:block;margin-top:4px;color:var(--slate)}
 .linea.total{background:var(--mark);padding:10px 12px;border-radius:2px;font-size:1.1rem;margin-top:4px}
 .linea.total .puntos{border-color:#8a6208}
 .nota{font-size:.88rem;color:var(--slate);margin:14px 0 0}
@@ -224,7 +224,8 @@ footer{padding:4px 0 44px;color:var(--slate);font-size:.85rem}
   $("periodo").addEventListener("change", actualizaHint);
   actualizaHint();
 
-  function linea(titulo, monto, formula, calculo) {
+  // El quinto dato (explica) es opcional: una frase en lenguaje simple.
+  function linea(titulo, monto, formula, calculo, explica) {
     return '<div class="linea"><span>' + titulo + '</span><span class="puntos"></span><span class="monto">' + fmt(monto) + '</span></div>' +
            '<p class="detalle">' + formula + '<b>' + calculo + '</b>' + (explica ? '<span>' + explica + '</span>' : '') + '</p>';
   }
@@ -278,7 +279,7 @@ footer{padding:4px 0 44px;color:var(--slate);font-size:.85rem}
         "Sueldo básico + asignación familiar + (variables ÷ 6)",
         fmt(sueldo) + " + " + fmt(asigVal) + " + " + (usaVar ? "(" + fmt(varTotal) + " ÷ 6)" : fmt(0)) + " = " + fmt(remu));
 
-     html += linea(n++ + ". Gratificación" + (regimen === "pequena" ? " completa" : ""), gratBase,
+      html += linea(n++ + ". Gratificación" + (regimen === "pequena" ? " completa" : ""), gratBase,
         "Remuneración computable ÷ 6 × meses completos",
         fmt(remu) + " ÷ 6 × " + meses + " = " + fmt(gratBase),
         meses === 6
