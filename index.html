@@ -3,319 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculadora de gratificación en Perú 2026: julio y diciembre, paso a paso</title>
-<meta name="description" content="Calcula tu gratificación de julio o diciembre en Perú con la bonificación extraordinaria de 9% (EsSalud) o 6.75% (EPS). Ves la fórmula con tus propios números. Gratis.">
+<title>Calculadoras laborales Perú 2026: gratificación, CTS, vacaciones y liquidación</title>
+<meta name="description" content="Calculadoras laborales gratis para Perú. Calcula tus beneficios y ve la fórmula con tus propios números. Valores de 2026 revisados y sin registro.">
 <link rel="canonical" href="https://roggeryanezm.github.io/calculadora-laboral/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PE">
-<meta property="og:title" content="Calculadora de gratificación en Perú 2026">
-<meta property="og:description" content="Gratificación de julio o diciembre con bonificación extraordinaria, paso a paso y con tus números.">
+<meta property="og:title" content="Calculadoras laborales Perú 2026">
+<meta property="og:description" content="Gratificación, CTS, vacaciones y liquidación, con la fórmula y tus números a la vista.">
 <meta name="theme-color" content="#12263a">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "¿Hasta cuándo se paga la gratificación en Perú?",
-     "acceptedAnswer": {"@type": "Answer", "text": "La gratificación de Fiestas Patrias se paga hasta el 15 de julio y la de Navidad hasta el 15 de diciembre."}},
-    {"@type": "Question", "name": "¿Qué pasa si no trabajé todo el semestre?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Te corresponde 1/6 de la remuneración computable por cada mes calendario completo trabajado en el semestre. Los días sueltos no se pagan."}},
-    {"@type": "Question", "name": "¿Las comisiones y las horas extra cuentan para la gratificación?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Sí, si las cobraste con regularidad, es decir, al menos 3 meses del semestre. En ese caso se suman y se dividen entre 6."}}
-  ]
-}
-</script>
-<style>
-:root{--ink:#12263a;--slate:#5b6b7c;--mist:#eef2f6;--paper:#fff;--line:#d5dde6;--mark:#f2b01e;--red:#b4232c}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--mist);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;line-height:1.2}
-
-/* Cabecera */
-.hero{background:var(--ink);color:#fff;padding:0 0 64px}
-.brand{display:flex;align-items:center;gap:10px;padding:16px 0 30px;font-weight:700}
-.mark{width:14px;height:14px;background:var(--red);border-radius:2px}
-.hero h1{margin:0 0 14px;font-size:clamp(1.9rem,5vw,2.8rem);max-width:20ch}
-.hero p{margin:0;max-width:56ch;color:#c9d6e2;font-size:1.05rem}
-
-main{margin-top:-36px;position:relative}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:24px;margin-bottom:28px}
-
-/* Formulario */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
-.full{grid-column:1/-1}
-@media(max-width:620px){.grid{grid-template-columns:1fr}.panel{padding:20px 16px}}
-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
-.hint{display:block;font-weight:400;color:var(--slate);font-size:.82rem;margin-top:4px}
-input[type=number],select{width:100%;padding:11px 12px;font:inherit;color:var(--ink);background:#fff;border:1px solid #aebbc9;border-radius:6px}
-:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
-.check{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;padding:11px 12px;border:1px solid #aebbc9;border-radius:6px;cursor:pointer}
-.check input{width:18px;height:18px;accent-color:var(--ink);flex:none}
-.btn{font:inherit;font-weight:700;background:var(--ink);color:#fff;border:0;border-radius:6px;padding:13px 24px;cursor:pointer}
-.btn:hover{background:#1d3b57}
-.err{color:#9b1c1c;background:#fdecec;border-left:4px solid var(--red);padding:10px 12px;margin:0 0 14px;border-radius:2px}
-
-/* Resultado estilo boleta */
-.boleta[hidden]{display:none}
-.boleta{position:relative;background:#fff;border-top:4px solid var(--ink);padding:26px 24px 30px;margin-bottom:48px}
-.boleta::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:conic-gradient(from 135deg at top,#0000,#fff 1deg 89deg,#0000 90deg) 50%/16px 100%}
-.boleta h2{margin:0 0 2px;font-size:1.3rem}
-.sub{color:var(--slate);font-size:.9rem;margin:0 0 18px}
-.gran{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 6px}
-.gran span{font-weight:600}
-.gran strong{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:clamp(2rem,7vw,2.8rem);line-height:1.1;background:linear-gradient(transparent 62%,var(--mark) 62%,var(--mark) 94%,transparent 94%);padding:0 4px;font-variant-numeric:tabular-nums}
-.boleta h3{font-size:1.05rem;margin:26px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
-.linea{display:flex;align-items:baseline;gap:8px;font-weight:700}
-.puntos{flex:1;border-bottom:2px dotted #aebbc9;transform:translateY(-4px)}
-.monto{font-variant-numeric:tabular-nums;white-space:nowrap}
-.detalle{margin:2px 0 18px;color:var(--slate);font-size:.88rem}
-.detalle b{display:block;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600;margin-top:2px;overflow-wrap:anywhere}
-.detalle span{display:block;margin-top:4px;color:var(--slate)}
-.linea.total{background:var(--mark);padding:10px 12px;border-radius:2px;font-size:1.1rem;margin-top:4px}
-.linea.total .puntos{border-color:#8a6208}
-.nota{font-size:.88rem;color:var(--slate);margin:14px 0 0}
-.pro{margin-top:18px;border:1px dashed #aebbc9;border-radius:4px;padding:12px 14px;font-size:.9rem;color:var(--slate)}
-
-/* Contenido informativo */
-article h2{margin:0 0 10px;font-size:1.4rem}
-article h3{margin:24px 0 8px;font-size:1.1rem}
-.formula{font-weight:700;background:var(--mist);padding:12px 14px;border-left:4px solid var(--ink);margin:14px 0}
-details{border-top:1px solid var(--line);padding:12px 0}
-summary{cursor:pointer;font-weight:600}
-details p{margin:8px 0 0;color:#2c3e50}
-footer{padding:4px 0 44px;color:var(--slate);font-size:.85rem}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="hero">
   <div class="wrap">
-    <div class="brand"><span class="mark" aria-hidden="true"></span>Calcula Laboral</div>
-    <h1>Calculadora de gratificación en Perú</h1>
-    <p>Calcula tu gratificación de julio o diciembre y la bonificación extraordinaria. Verás la fórmula con los números que escribiste.</p>
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Calcula Laboral</a>
+    <h1>Calculadoras laborales para Perú</h1>
+    <p>Calcula tus beneficios y mira la fórmula con tus propios números, paso a paso. Sin registro y con los valores de 2026.</p>
   </div>
 </header>
 
 <main class="wrap">
 
-  <section class="panel" aria-labelledby="t-form">
-    <h2 id="t-form" style="margin:0 0 16px;font-size:1.2rem">Tus datos</h2>
-    <form id="form" novalidate>
-      <p id="error" class="err" role="alert" hidden></p>
-      <div class="grid">
-        <div>
-          <label for="periodo">Gratificación de</label>
-          <select id="periodo">
-            <option value="dic">Diciembre (Navidad)</option>
-            <option value="jul">Julio (Fiestas Patrias)</option>
-          </select>
-          <span class="hint" id="periodoHint"></span>
-        </div>
-        <div>
-          <label for="regimen">Régimen de tu empresa</label>
-          <select id="regimen">
-            <option value="general">Régimen general</option>
-            <option value="pequena">Pequeña empresa (REMYPE)</option>
-            <option value="micro">Microempresa (REMYPE)</option>
-          </select>
-          <span class="hint">Pequeña empresa aplica a quienes ingresaron después de que la empresa se inscribió en el REMYPE.</span>
-        </div>
-        <div>
-          <label for="sueldo">Sueldo básico mensual (S/)</label>
-          <input id="sueldo" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 1400" required>
-        </div>
-        <div>
-          <label for="salud">Tu seguro de salud</label>
-          <select id="salud">
-            <option value="essalud">EsSalud (bonificación 9%)</option>
-            <option value="eps">EPS (bonificación 6.75%)</option>
-          </select>
-        </div>
-        <div class="full">
-          <label class="check"><input id="asig" type="checkbox"><span id="asigTxt">Recibo asignación familiar</span></label>
-        </div>
-        <div>
-          <label for="variables">Pagos variables del semestre (S/)</label>
-          <input id="variables" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
-          <span class="hint">Suma de comisiones, horas extra u otros pagos regulares que cobraste en el semestre.</span>
-        </div>
-        <div>
-          <label for="mesesVar">¿En cuántos meses los cobraste?</label>
-          <select id="mesesVar">
-            <option value="0">0 (no cobro variables)</option>
-            <option value="1">1 mes</option><option value="2">2 meses</option>
-            <option value="3">3 meses</option><option value="4">4 meses</option>
-            <option value="5">5 meses</option><option value="6">6 meses</option>
-          </select>
-          <span class="hint">Cuentan si los cobraste al menos 3 meses.</span>
-        </div>
-        <div class="full">
-          <label for="meses">Meses completos trabajados en el semestre</label>
-          <select id="meses">
-            <option value="6" selected>6 meses (semestre completo)</option>
-            <option value="5">5 meses</option><option value="4">4 meses</option>
-            <option value="3">3 meses</option><option value="2">2 meses</option>
-            <option value="1">1 mes</option><option value="0">0 meses</option>
-          </select>
-        </div>
-      </div>
-      <p style="margin:22px 0 0"><button class="btn" type="submit">Calcular mi gratificación</button></p>
-    </form>
+  <section class="panel" aria-labelledby="t-calc">
+    <h2 id="t-calc" style="margin:0 0 16px;font-size:1.3rem">Elige una calculadora</h2>
+    <ul class="cards">
+      <li><a class="tool" href="gratificacion.html">
+        <h3>Gratificación</h3>
+        <p>Julio y diciembre, con la bonificación extraordinaria de 9% o 6.75%.</p>
+        <span class="badge ok">Disponible</span>
+      </a></li>
+      <li><div class="tool soon">
+        <h3>Liquidación de beneficios</h3>
+        <p>Todo lo que te deben pagar al terminar tu trabajo.</p>
+        <span class="badge">Próximamente</span>
+      </div></li>
+      <li><div class="tool soon">
+        <h3>CTS</h3>
+        <p>Tu depósito semestral de mayo y noviembre.</p>
+        <span class="badge">Próximamente</span>
+      </div></li>
+      <li><div class="tool soon">
+        <h3>Vacaciones</h3>
+        <p>Días, pago y vacaciones truncas.</p>
+        <span class="badge">Próximamente</span>
+      </div></li>
+      <li><div class="tool soon">
+        <h3>Sueldo neto</h3>
+        <p>Descuentos de AFP u ONP y renta de quinta categoría.</p>
+        <span class="badge">Próximamente</span>
+      </div></li>
+      <li><div class="tool soon">
+        <h3>Utilidades</h3>
+        <p>Tu parte del reparto de utilidades de la empresa.</p>
+        <span class="badge">Próximamente</span>
+      </div></li>
+    </ul>
   </section>
 
-  <section id="resultado" class="boleta" aria-live="polite" hidden>
-    <h2 id="rTitulo">Tu gratificación</h2>
-    <p class="sub" id="rSub"></p>
-    <p class="gran"><span>Total a recibir</span><strong id="rGran"></strong></p>
-    <h3>Cómo se calculó, con tus números</h3>
-    <div id="pasos"></div>
-    <p class="nota" id="rNota"></p>
-    <div class="pro">Próximamente: descarga este cálculo en PDF y guarda tu historial.</div>
+  <section class="panel" aria-labelledby="t-fechas">
+    <h2 id="t-fechas" style="margin:0 0 14px;font-size:1.3rem">Fechas clave del año</h2>
+    <dl class="fechas" style="margin:0">
+      <dt>Gratificaciones</dt>
+      <dd>Hasta el 15 de julio y hasta el 15 de diciembre.</dd>
+      <dt>CTS</dt>
+      <dd>Se deposita hasta el 15 de mayo y hasta el 15 de noviembre.</dd>
+      <dt>Utilidades</dt>
+      <dd>Generalmente en marzo o abril, según el vencimiento de la declaración anual de renta de la empresa.</dd>
+      <dt>Liquidación al terminar el trabajo</dt>
+      <dd>Dentro de las 48 horas posteriores al cese.</dd>
+    </dl>
+    <p class="hint">Son fechas generales del régimen laboral privado. Pueden variar según tu caso.</p>
   </section>
 
-  <article class="panel">
-    <h2>¿Cómo se calcula la gratificación en Perú?</h2>
-    <p>La Ley 27735 establece dos gratificaciones al año para el régimen laboral privado: una por Fiestas Patrias (julio) y otra por Navidad (diciembre). Quien trabajó todo el semestre recibe una remuneración completa. Si no lo completó, recibe una parte proporcional por cada mes completo trabajado.</p>
-    <p class="formula">Gratificación = (remuneración computable ÷ 6) × meses completos trabajados</p>
-    <p>La <strong>remuneración computable</strong> es tu sueldo básico, más la asignación familiar si la recibes, más el promedio de los pagos variables regulares (comisiones, horas extra). Se toma la que tenías al 30 de junio (gratificación de julio) o al 30 de noviembre (gratificación de diciembre).</p>
-    <p>Además, tu empleador debe pagar una <strong>bonificación extraordinaria</strong> (Ley 30334): 9% de la gratificación si estás en EsSalud, o 6.75% si tienes EPS.</p>
-
-    <h3>Ejemplo con el sueldo mínimo</h3>
-    <p>Con la remuneración mínima vital de <span class="rmv"></span> (vigente desde octubre de 2026), EsSalud y semestre completo, la gratificación es S/ 1,230.00 y la bonificación S/ 110.70, así que recibes S/ 1,340.70. Si además recibes asignación familiar de S/ 123.00, tu remuneración computable sube a S/ 1,353.00, la bonificación es S/ 121.77 y el total es S/ 1,474.77.</p>
-
-    <h3>Preguntas frecuentes</h3>
-    <details><summary>¿Hasta cuándo se paga?</summary><p>La gratificación de julio se paga hasta el 15 de julio y la de diciembre hasta el 15 de diciembre.</p></details>
-    <details><summary>¿Qué pasa si no trabajé todo el semestre?</summary><p>Te corresponde 1/6 de la remuneración computable por cada mes calendario completo trabajado. Los días sueltos no se pagan.</p></details>
-    <details><summary>¿Cuentan las comisiones y las horas extra?</summary><p>Sí, si las cobraste con regularidad, es decir, al menos 3 meses del semestre. En ese caso se suman y se dividen entre 6. Si las cobraste en menos meses, no se incluyen.</p></details>
-    <details><summary>¿Qué regímenes cubre esta calculadora?</summary><p>El régimen general, y una estimación para pequeña empresa (media gratificación). La microempresa no tiene gratificación legal. Otros regímenes, como CAS, agrario o construcción civil, tienen reglas propias y no están cubiertos aquí.</p></details>
-  </article>
+  <section class="panel" aria-labelledby="t-porque">
+    <h2 id="t-porque" style="margin:0 0 14px;font-size:1.3rem">Por qué usar esta página</h2>
+    <ul style="margin:0;padding-left:20px">
+      <li><strong>Ves la fórmula con tus números.</strong> Cada resultado muestra cómo se calculó, paso a paso.</li>
+      <li><strong>Valores al día.</strong> Usamos la remuneración mínima vital de <span class="rmv"></span> y mostramos la fecha de la última revisión: <span class="revisado"></span>.</li>
+      <li><strong>Tu información es privada.</strong> Los cálculos se hacen en tu navegador y lo que escribes no se envía a ningún servidor.</li>
+    </ul>
+  </section>
 </main>
 
 <footer class="wrap">
-  <p>Estimación referencial, no es asesoría legal. Valores usados: remuneración mínima vital <span class="rmv"></span>, bonificación extraordinaria 9% (EsSalud) o 6.75% (EPS). Última revisión: diciembre de 2026. Para un caso especial, consulta con un abogado laboralista o con SUNAFIL.</p>
+  <p>Estimaciones referenciales, no son asesoría legal. Para un caso especial, consulta con un abogado laboralista o con SUNAFIL.</p>
 </footer>
 
-<script>
-(function () {
-  // Valores que cambian con el tiempo: revísalos cada año en gob.pe / MTPE.
-  var CONFIG = { RMV: 1230, ASIG_PCT: 0.10, BONO_ESSALUD: 0.09, BONO_EPS: 0.0675 };
-
-  var $ = function (id) { return document.getElementById(id); };
-  var r2 = function (n) { return Math.round((n + Number.EPSILON) * 100) / 100; };
-  var fmt = function (n) {
-    return "S/ " + n.toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  };
-  var pct = function (n) {
-    return (n * 100).toLocaleString("es-PE", { maximumFractionDigits: 2 }) + "%";
-  };
-  var ASIG = r2(CONFIG.RMV * CONFIG.ASIG_PCT);
-
-  $("asigTxt").textContent = "Recibo asignación familiar (" + fmt(ASIG) + " al mes)";
-  document.querySelectorAll(".rmv").forEach(function (el) { el.textContent = fmt(CONFIG.RMV); });
-
-  function actualizaHint() {
-    var jul = $("periodo").value === "jul";
-    $("periodoHint").textContent = "Semestre de " + (jul ? "enero a junio" : "julio a diciembre") +
-      ". Se toma tu remuneración al " + (jul ? "30 de junio." : "30 de noviembre.");
-  }
-  $("periodo").addEventListener("change", actualizaHint);
-  actualizaHint();
-
-  // El quinto dato (explica) es opcional: una frase en lenguaje simple.
-  function linea(titulo, monto, formula, calculo, explica) {
-    return '<div class="linea"><span>' + titulo + '</span><span class="puntos"></span><span class="monto">' + fmt(monto) + '</span></div>' +
-           '<p class="detalle">' + formula + '<b>' + calculo + '</b>' + (explica ? '<span>' + explica + '</span>' : '') + '</p>';
-  }
-
-  $("form").addEventListener("submit", function (e) {
-    e.preventDefault();
-
-    var jul = $("periodo").value === "jul";
-    var regimen = $("regimen").value;
-    var sueldo = parseFloat($("sueldo").value);
-    var varTotal = parseFloat($("variables").value) || 0;
-    var mesesVar = parseInt($("mesesVar").value, 10);
-    var meses = parseInt($("meses").value, 10);
-    var tasa = $("salud").value === "eps" ? CONFIG.BONO_EPS : CONFIG.BONO_ESSALUD;
-    var saludTxt = $("salud").value === "eps" ? "EPS" : "EsSalud";
-    var err = $("error");
-
-    if (!(sueldo > 0)) {
-      err.textContent = "Escribe tu sueldo básico mensual. Debe ser mayor que 0.";
-      err.hidden = false;
-      $("sueldo").focus();
-      return;
-    }
-    if (varTotal < 0) {
-      err.textContent = "Los pagos variables no pueden ser negativos.";
-      err.hidden = false;
-      $("variables").focus();
-      return;
-    }
-    err.hidden = true;
-
-    $("rTitulo").textContent = "Gratificación de " + (jul ? "julio" : "diciembre");
-    $("rSub").textContent = "Semestre de " + (jul ? "enero a junio" : "julio a diciembre") + " · " + meses + (meses === 1 ? " mes completo" : " meses completos");
-
-    var html = "", nota = "", total = 0;
-
-    if (regimen === "micro") {
-      html = '<p class="detalle">En la microempresa inscrita en el REMYPE no corresponde la gratificación legal, salvo que tu empresa la otorgue por acuerdo o costumbre.</p>';
-    } else {
-      var usaVar = varTotal > 0 && mesesVar >= 3;
-      var varProm = usaVar ? r2(varTotal / 6) : 0;
-      var asigVal = $("asig").checked ? ASIG : 0;
-      var remu = r2(sueldo + asigVal + varProm);
-      var gratBase = r2(remu / 6 * meses);
-      var grat = regimen === "pequena" ? r2(gratBase * 0.5) : gratBase;
-      var bon = r2(grat * tasa);
-      total = r2(grat + bon);
-      var n = 1;
-
-      html += linea(n++ + ". Remuneración computable", remu,
-        "Sueldo básico + asignación familiar + (variables ÷ 6)",
-        fmt(sueldo) + " + " + fmt(asigVal) + " + " + (usaVar ? "(" + fmt(varTotal) + " ÷ 6)" : fmt(0)) + " = " + fmt(remu));
-
-      html += linea(n++ + ". Gratificación" + (regimen === "pequena" ? " completa" : ""), gratBase,
-        "Remuneración computable ÷ 6 × meses completos",
-        fmt(remu) + " ÷ 6 × " + meses + " = " + fmt(gratBase),
-        meses === 6
-          ? "Trabajaste los 6 meses del semestre, así que te corresponde una remuneración completa."
-          : "Trabajaste " + meses + " de 6 meses, así que te corresponde " + meses + "/6 de tu remuneración computable.");
-
-      if (regimen === "pequena") {
-        html += linea(n++ + ". Gratificación en pequeña empresa", grat,
-          "Gratificación × 50% (media remuneración)",
-          fmt(gratBase) + " × 50% = " + fmt(grat));
-      }
-
-      html += linea(n++ + ". Bonificación extraordinaria", bon,
-        "Gratificación × " + pct(tasa) + " (" + saludTxt + ")",
-        fmt(grat) + " × " + pct(tasa) + " = " + fmt(bon));
-
-      html += '<div class="linea total"><span>' + n + '. Total a recibir</span><span class="puntos"></span><span class="monto">' + fmt(total) + '</span></div>' +
-              '<p class="detalle"><b>' + fmt(grat) + ' + ' + fmt(bon) + ' = ' + fmt(total) + '</b></p>';
-
-      if (varTotal > 0 && !usaVar) {
-        nota += "Los pagos variables no se incluyeron porque los cobraste en menos de 3 meses del semestre. ";
-      }
-      if (meses < 6) {
-        nota += "Como no completaste el semestre, se paga 1/6 de la remuneración computable por cada mes completo. ";
-      }
-    }
-
-    $("pasos").innerHTML = html;
-    $("rGran").textContent = fmt(total);
-    $("rNota").textContent = nota + "Es una estimación referencial, no asesoría legal.";
-    $("resultado").hidden = false;
-
-    var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    $("resultado").scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "start" });
-  });
-})();
-</script>
+<script src="common.js"></script>
 </body>
 </html>
