@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de liquidación de beneficios sociales Perú 2026: CTS, gratificación y vacaciones truncas</title>
+<meta name="description" content="Calcula tu liquidación laboral en Perú: CTS trunca, gratificación trunca con bonificación, vacaciones truncas e indemnización por despido arbitrario. Ves cada fórmula con tus números.">
+<link rel="canonical" href="https://roggeryanezm.github.io/calculadora-laboral/liquidacion.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="Calculadora de liquidación de beneficios sociales en Perú 2026">
+<meta property="og:description" content="CTS, gratificación y vacaciones truncas, y la indemnización por despido arbitrario, paso a paso.">
+<meta name="theme-color" content="#12263a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "¿En cuánto tiempo deben pagarme la liquidación en Perú?",
+     "acceptedAnswer": {"@type": "Answer", "text": "El empleador debe pagar la liquidación de beneficios sociales dentro de las 48 horas posteriores al cese."}},
+    {"@type": "Question", "name": "¿Qué incluye la liquidación de beneficios sociales?",
+     "acceptedAnswer": {"@type": "Answer", "text": "En el régimen general incluye la CTS trunca, la gratificación trunca con su bonificación extraordinaria, las vacaciones truncas y las vencidas no gozadas, y la indemnización si hubo despido arbitrario."}},
+    {"@type": "Question", "name": "¿Me corresponde CTS o vacaciones truncas si trabajé menos de un mes?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. Se necesita al menos un mes completo de servicios para la CTS y para las vacaciones truncas. La gratificación trunca requiere al menos un mes calendario completo dentro del semestre."}}
+  ]
+}
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Calcula Laboral</a>
+    <p class="crumb"><a href="index.html">← Todas las calculadoras</a></p>
+    <h1>Calculadora de liquidación de beneficios sociales</h1>
+    <p>Calcula lo que te deben pagar al terminar tu trabajo: CTS, gratificación y vacaciones truncas, y la indemnización si te despidieron sin causa. Verás cada fórmula con tus números.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="panel" aria-labelledby="t-form">
+    <h2 id="t-form" style="margin:0 0 6px;font-size:1.2rem">Tus datos</h2>
+    <p class="hint" style="margin:0 0 16px">Esta calculadora es para el régimen laboral general. Los montos son brutos.</p>
+    <form id="form" novalidate>
+      <p id="error" class="err" role="alert" hidden></p>
+      <div class="grid">
+        <div>
+          <label for="ingreso">Fecha de ingreso</label>
+          <input id="ingreso" type="date" required>
+        </div>
+        <div>
+          <label for="cese">Fecha de cese (último día trabajado)</label>
+          <input id="cese" type="date" required>
+        </div>
+        <div class="full">
+          <label for="motivo">Motivo del cese</label>
+          <select id="motivo">
+            <option value="renuncia">Renuncia o mutuo acuerdo</option>
+            <option value="fin">Fin de contrato</option>
+            <option value="despido_ind">Despido arbitrario (contrato indefinido)</option>
+            <option value="despido_fijo">Despido arbitrario (contrato a plazo fijo)</option>
+          </select>
+        </div>
+        <div class="full" id="vencWrap" hidden>
+          <label for="vencimiento">Fecha en que vencía tu contrato</label>
+          <input id="vencimiento" type="date">
+        </div>
+        <div>
+          <label for="sueldo">Sueldo básico mensual (S/)</label>
+          <input id="sueldo" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 2000" required>
+        </div>
+        <div>
+          <label for="salud">Tu seguro de salud</label>
+          <select id="salud">
+            <option value="essalud">EsSalud (bonificación 9%)</option>
+            <option value="eps">EPS (bonificación 6.75%)</option>
+          </select>
+        </div>
+        <div class="full">
+          <label class="check"><input id="asig" type="checkbox"><span id="asigTxt">Recibo asignación familiar</span></label>
+        </div>
+        <div>
+          <label for="variables">Promedio mensual de pagos variables (S/)</label>
+          <input id="variables" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+          <span class="hint">Comisiones u horas extra, solo si las cobraste en al menos 3 de los últimos 6 meses.</span>
+        </div>
+        <div>
+          <label for="ultGrat">Tu última gratificación, sin la bonificación (S/)</label>
+          <input id="ultGrat" type="number" inputmode="decimal" min="0" step="any" placeholder="Opcional">
+          <span class="hint">Se usa para la CTS. Si la dejas en blanco, la estimamos igual a tu remuneración.</span>
+        </div>
+        <div>
+          <label for="vencidas">Vacaciones vencidas no gozadas (días)</label>
+          <input id="vencidas" type="number" inputmode="numeric" min="0" step="any" placeholder="0">
+          <span class="hint">Días de años de trabajo anteriores que no tomaste.</span>
+        </div>
+        <div>
+          <label for="gozados">Vacaciones ya gozadas este año de trabajo (días)</label>
+          <input id="gozados" type="number" inputmode="numeric" min="0" step="any" placeholder="0">
+          <span class="hint">Días que ya tomaste desde tu último aniversario laboral.</span>
+        </div>
+      </div>
+      <p style="margin:22px 0 0"><button class="btn" type="submit">Calcular mi liquidación</button></p>
+    </form>
+  </section>
+
+  <section id="resultado" class="boleta" aria-live="polite" hidden>
+    <h2>Tu liquidación</h2>
+    <p class="sub" id="rSub"></p>
+    <p class="gran"><span>Total a recibir (bruto)</span><strong id="rGran"></strong></p>
+    <h3>Cómo se calculó, con tus números</h3>
+    <div id="pasos"></div>
+    <p class="nota" id="rNota"></p>
+    <div class="pro">Próximamente: descarga este cálculo en PDF para revisarlo con tu empleador.</div>
+  </section>
+
+  <article class="panel">
+    <h2>¿Qué incluye la liquidación de beneficios sociales?</h2>
+    <p>Cuando termina tu relación laboral, tu empleador debe pagarte lo que se te adeuda. En el régimen general la liquidación puede incluir:</p>
+    <ul>
+      <li><strong>CTS trunca:</strong> la parte de tu CTS del semestre en curso que todavía no se depositó.</li>
+      <li><strong>Gratificación trunca:</strong> un sexto de tu remuneración por cada mes calendario completo del semestre, más la bonificación extraordinaria de 9% (EsSalud) o 6.75% (EPS).</li>
+      <li><strong>Vacaciones truncas y vencidas:</strong> lo proporcional de tu año de trabajo en curso y los días de años anteriores que no tomaste.</li>
+      <li><strong>Indemnización por despido arbitrario:</strong> solo si te despidieron sin una causa justa.</li>
+    </ul>
+
+    <h3>Las fórmulas</h3>
+    <p class="formula">Gratificación trunca = (remuneración computable ÷ 6) × meses calendario completos del semestre</p>
+    <p class="formula">CTS trunca = [(remuneración computable + última gratificación ÷ 6) ÷ 12 × meses] + [(la misma base) ÷ 360 × días]</p>
+    <p class="formula">Vacaciones truncas = (remuneración computable ÷ 12 × meses) + (remuneración computable ÷ 360 × días)</p>
+    <p>La <strong>indemnización por despido arbitrario</strong> es de una remuneración y media por cada año completo de servicios, con un tope de 12 remuneraciones, y las fracciones de año se pagan por doceavos y treintavos. En un contrato a plazo fijo es una remuneración y media por cada mes que faltaba hasta el vencimiento, con el mismo tope. Solo procede si superaste el periodo de prueba.</p>
+
+    <h3>Ejemplo</h3>
+    <p>Sueldo de S/ 2,000 sin asignación familiar, EsSalud, ingreso el 1 de enero de 2025 y cese el 31 de marzo de 2026 por renuncia, con una última gratificación de S/ 2,000. La gratificación trunca son 3 meses: S/ 1,000.00, más S/ 90.00 de bonificación. La CTS cuenta 5 meses (noviembre a marzo): (2,000 + 333.33) ÷ 12 × 5 = S/ 972.22. Las vacaciones truncas cuentan 3 meses desde el último aniversario: 2,000 ÷ 12 × 3 = S/ 500.00. El total es S/ 2,562.22.</p>
+
+    <h3>Preguntas frecuentes</h3>
+    <details><summary>¿En cuánto tiempo deben pagarme?</summary><p>Dentro de las 48 horas posteriores al cese.</p></details>
+    <details><summary>¿Qué pasa si no me pagan a tiempo?</summary><p>El monto adeudado genera intereses legales laborales y puedes acudir a SUNAFIL o al Ministerio de Trabajo para reclamar.</p></details>
+    <details><summary>¿Me corresponde algo si trabajé menos de un mes?</summary><p>No te corresponde CTS ni vacaciones truncas, porque se necesita al menos un mes completo de servicios. La gratificación trunca requiere al menos un mes calendario completo dentro del semestre.</p></details>
+    <details><summary>¿Qué no incluye esta calculadora?</summary><p>No incluye el sueldo de los días trabajados del último mes, las horas extra o comisiones pendientes de pago, la indemnización vacacional ni los regímenes especiales (pequeña y microempresa, CAS, agrario, construcción civil). Los montos son brutos: según el concepto, pueden aplicarse descuentos como AFP u ONP o la retención de renta de quinta categoría.</p></details>
+  </article>
+</main>
+
+<footer class="wrap">
+  <p>Estimación referencial, no es asesoría legal. Valores usados: remuneración mínima vital <span class="rmv"></span>, bonificación extraordinaria 9% (EsSalud) o 6.75% (EPS). Última revisión: <span class="revisado"></span>. Para un caso especial, consulta con un abogado laboralista o con SUNAFIL.</p>
+</footer>
+
+<script src="common.js"></script>
+<script>
+// ---- LOGICA ----
+function parseFecha(v) { var p = v.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function diasEnMes(y, m) { return new Date(y, m + 1, 0).getDate(); }
+function sumaDias(f, n) { return new Date(f.getFullYear(), f.getMonth(), f.getDate() + n); }
+function difDias(a, b) { return Math.round((b - a) / 86400000); }
+// Suma n meses sin pasarse del último día del mes de destino.
+function sumaMeses(f, n) {
+  var total = f.getFullYear() * 12 + f.getMonth() + n;
+  var y = Math.floor(total / 12), m = total % 12;
+  return new Date(y, m, Math.min(f.getDate(), diasEnMes(y, m)));
+}
+// Meses completos y días entre dos fechas. El día final cuenta.
+function mesesDias(inicio, fin) {
+  var finEx = sumaDias(fin, 1);
+  if (finEx <= inicio) return { meses: 0, dias: 0 };
+  var m = (finEx.getFullYear() - inicio.getFullYear()) * 12 + (finEx.getMonth() - inicio.getMonth());
+  while (m > 0 && sumaMeses(inicio, m) > finEx) m--;
+  return { meses: m, dias: difDias(sumaMeses(inicio, m), finEx) };
+}
+// Meses calendario completos (para la gratificación). Las fracciones de mes no cuentan.
+function mesesCalendario(inicio, fin) {
+  var ini = inicio.getDate() === 1 ? inicio : new Date(inicio.getFullYear(), inicio.getMonth() + 1, 1);
+  var ultimo = fin.getDate() === diasEnMes(fin.getFullYear(), fin.getMonth());
+  var idxFin = fin.getFullYear() * 12 + fin.getMonth() - (ultimo ? 0 : 1);
+  var idxIni = ini.getFullYear() * 12 + ini.getMonth();
+  return Math.max(0, idxFin - idxIni + 1);
+}
+// Inicio del año de trabajo en curso (último aniversario de ingreso).
+function inicioRecord(ingreso, cese) {
+  var finEx = sumaDias(cese, 1);
+  var k = cese.getFullYear() - ingreso.getFullYear();
+  var a = sumaMeses(ingreso, k * 12);
+  while (k > 0 && a > finEx) { k--; a = sumaMeses(ingreso, k * 12); }
+  return a;
+}
+
+function calcular(p) {
+  var tasa = p.salud === "eps" ? CONFIG.BONO_EPS : CONFIG.BONO_ESSALUD;
+  var asigVal = p.asig ? ASIG : 0;
+  var rc = r2(p.sueldo + asigVal + p.variables);
+  var ten = mesesDias(p.ingreso, p.cese);
+  var r = { rc: rc, asigVal: asigVal, tasa: tasa, ten: ten, unMes: ten.meses >= 1 };
+
+  // Gratificación trunca
+  r.jul = p.cese.getMonth() < 6;
+  var iniSem = new Date(p.cese.getFullYear(), r.jul ? 0 : 6, 1);
+  r.gratIni = p.ingreso > iniSem ? p.ingreso : iniSem;
+  r.gratMeses = mesesCalendario(r.gratIni, p.cese);
+  r.grat = r2(rc / 6 * r.gratMeses);
+  r.bono = r2(r.grat * tasa);
+
+  // CTS trunca
+  var mes = p.cese.getMonth(), anio = p.cese.getFullYear();
+  var iniCts;
+  if (mes >= 4 && mes <= 9) iniCts = new Date(anio, 4, 1);
+  else if (mes >= 10) iniCts = new Date(anio, 10, 1);
+  else iniCts = new Date(anio - 1, 10, 1);
+  r.ctsIni = p.ingreso > iniCts ? p.ingreso : iniCts;
+  r.ctsT = mesesDias(r.ctsIni, p.cese);
+  r.ultGratEstimada = !(p.ultGrat > 0);
+  r.ultGrat = r.ultGratEstimada ? rc : p.ultGrat;
+  r.ctsBase = r2(rc + r.ultGrat / 6);
+  r.cts = r.unMes ? r2(r.ctsBase / 12 * r.ctsT.meses + r.ctsBase / 360 * r.ctsT.dias) : 0;
+
+  // Vacaciones
+  r.vacIni = inicioRecord(p.ingreso, p.cese);
+  r.vacT = mesesDias(r.vacIni, p.cese);
+  r.vacTruncas = r.unMes ? r2(rc / 12 * r.vacT.meses + rc / 360 * r.vacT.dias) : 0;
+  r.gozadosDesc = Math.min(r.vacTruncas, r2(rc / 30 * p.gozados));
+  r.vencidas = r2(rc / 30 * p.vencidas);
+
+  // Indemnización por despido arbitrario
+  r.indem = 0; r.indemTope = false; r.indemSinPrueba = false; r.indemFact = 0;
+  var despido = p.motivo === "despido_ind" || p.motivo === "despido_fijo";
+  r.despido = despido;
+  if (despido) {
+    if (ten.meses < 3) {
+      r.indemSinPrueba = true;
+    } else if (p.motivo === "despido_ind") {
+      r.indemAnios = Math.floor(ten.meses / 12);
+      r.indemMeses = ten.meses % 12;
+      r.indemDias = ten.dias;
+      r.indemFact = r.indemAnios + r.indemMeses / 12 + r.indemDias / 360;
+    } else {
+      r.restante = mesesDias(sumaDias(p.cese, 1), p.vencimiento);
+      r.indemFact = r.restante.meses + r.restante.dias / 30;
+    }
+    var bruta = r2(1.5 * rc * r.indemFact);
+    r.indemTope = bruta > 12 * rc;
+    r.indem = r.indemTope ? r2(12 * rc) : bruta;
+  }
+
+  r.total = r2(r.grat + r.bono + r.cts + (r.vacTruncas - r.gozadosDesc) + r.vencidas + r.indem);
+  return r;
+}
+// ---- FIN LOGICA ----
+
+(function () {
+  $("asigTxt").textContent = "Recibo asignación familiar (" + fmt(ASIG) + " al mes)";
+
+  function fFecha(d) { return d.toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric" }); }
+  function txtTiempo(t) {
+    var a = [];
+    if (t.meses) a.push(t.meses + (t.meses === 1 ? " mes" : " meses"));
+    if (t.dias || !t.meses) a.push(t.dias + (t.dias === 1 ? " día" : " días"));
+    return a.join(" y ");
+  }
+  function txtServicio(t) {
+    var anios = Math.floor(t.meses / 12), m = t.meses % 12, a = [];
+    if (anios) a.push(anios + (anios === 1 ? " año" : " años"));
+    if (m) a.push(m + (m === 1 ? " mes" : " meses"));
+    if (t.dias || !a.length) a.push(t.dias + (t.dias === 1 ? " día" : " días"));
+    return a.join(", ");
+  }
+
+  $("motivo").addEventListener("change", function () {
+    $("vencWrap").hidden = $("motivo").value !== "despido_fijo";
+  });
+
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = $("error");
+    function falla(msg, campo) { err.textContent = msg; err.hidden = false; $(campo).focus(); }
+
+    if (!$("ingreso").value) return falla("Escribe tu fecha de ingreso.", "ingreso");
+    if (!$("cese").value) return falla("Escribe tu fecha de cese.", "cese");
+    var ingreso = parseFecha($("ingreso").value), cese = parseFecha($("cese").value);
+    if (cese < ingreso) return falla("La fecha de cese no puede ser anterior a la de ingreso.", "cese");
+    var sueldo = parseFloat($("sueldo").value);
+    if (!(sueldo > 0)) return falla("Escribe tu sueldo básico mensual. Debe ser mayor que 0.", "sueldo");
+    var motivo = $("motivo").value, vencimiento = null;
+    if (motivo === "despido_fijo") {
+      if (!$("vencimiento").value) return falla("Escribe la fecha en que vencía tu contrato.", "vencimiento");
+      vencimiento = parseFecha($("vencimiento").value);
+      if (vencimiento <= cese) return falla("La fecha de vencimiento debe ser posterior a la fecha de cese.", "vencimiento");
+    }
+    var variables = parseFloat($("variables").value) || 0;
+    var vencidas = parseFloat($("vencidas").value) || 0;
+    var gozados = parseFloat($("gozados").value) || 0;
+    if (variables < 0 || vencidas < 0 || gozados < 0) return falla("Los montos y los días no pueden ser negativos.", "variables");
+    err.hidden = true;
+
+    var p = {
+      ingreso: ingreso, cese: cese, motivo: motivo, vencimiento: vencimiento, sueldo: sueldo,
+      asig: $("asig").checked, variables: variables, salud: $("salud").value,
+      ultGrat: parseFloat($("ultGrat").value) || 0, vencidas: vencidas, gozados: gozados
+    };
+    var r = calcular(p);
+    var saludTxt = p.salud === "eps" ? "EPS" : "EsSalud";
+    var html = "", nota = "", n = 1, partes = [];
+
+    $("rSub").textContent = "Del " + fFecha(ingreso) + " al " + fFecha(cese) + " · " + txtServicio(r.ten) + " de servicio";
+
+    html += linea(n++ + ". Remuneración computable", r.rc,
+      "Sueldo básico + asignación familiar + promedio de variables",
+      fmt(sueldo) + " + " + fmt(r.asigVal) + " + " + fmt(variables) + " = " + fmt(r.rc));
+
+    html += linea(n++ + ". Gratificación trunca", r.grat,
+      "Remuneración computable ÷ 6 × meses calendario completos",
+      fmt(r.rc) + " ÷ 6 × " + r.gratMeses + " = " + fmt(r.grat),
+      "Semestre de " + (r.jul ? "enero a junio" : "julio a diciembre") + ": cuentan " + r.gratMeses +
+      (r.gratMeses === 1 ? " mes calendario completo" : " meses calendario completos") + " desde el " + fFecha(r.gratIni) + ". Los días sueltos no se pagan.");
+    partes.push(r.grat);
+
+    html += linea(n++ + ". Bonificación extraordinaria", r.bono,
+      "Gratificación trunca × " + pct(r.tasa) + " (" + saludTxt + ")",
+      fmt(r.grat) + " × " + pct(r.tasa) + " = " + fmt(r.bono));
+    partes.push(r.bono);
+
+    html += linea(n++ + ". CTS trunca", r.cts,
+      "(Remuneración computable + última gratificación ÷ 6) ÷ 12 × meses + (misma base) ÷ 360 × días",
+      "Base: " + fmt(r.rc) + " + (" + fmt(r.ultGrat) + " ÷ 6) = " + fmt(r.ctsBase) + "<br>" +
+      fmt(r.ctsBase) + " ÷ 12 × " + r.ctsT.meses + " + " + fmt(r.ctsBase) + " ÷ 360 × " + r.ctsT.dias + " = " + fmt(r.cts),
+      r.unMes
+        ? "Tiempo del semestre en curso, desde el " + fFecha(r.ctsIni) + ": " + txtTiempo(r.ctsT) + "."
+        : "Con menos de un mes completo de servicios no corresponde CTS.");
+    partes.push(r.cts);
+
+    html += linea(n++ + ". Vacaciones truncas", r.vacTruncas,
+      "Remuneración computable ÷ 12 × meses + remuneración computable ÷ 360 × días",
+      fmt(r.rc) + " ÷ 12 × " + r.vacT.meses + " + " + fmt(r.rc) + " ÷ 360 × " + r.vacT.dias + " = " + fmt(r.vacTruncas),
+      r.unMes
+        ? "Tiempo de tu año de trabajo en curso, desde el " + fFecha(r.vacIni) + ": " + txtTiempo(r.vacT) + "."
+        : "Con menos de un mes completo de servicios no corresponden vacaciones truncas.");
+    partes.push(r.vacTruncas);
+
+    if (gozados > 0) {
+      html += linea(n++ + ". Vacaciones ya gozadas (se descuentan)", -r.gozadosDesc,
+        "Remuneración computable ÷ 30 × días ya gozados",
+        fmt(r.rc) + " ÷ 30 × " + gozados + " = " + fmt(r.gozadosDesc));
+      partes.push(-r.gozadosDesc);
+    }
+    if (vencidas > 0) {
+      html += linea(n++ + ". Vacaciones vencidas no gozadas", r.vencidas,
+        "Remuneración computable ÷ 30 × días pendientes",
+        fmt(r.rc) + " ÷ 30 × " + vencidas + " = " + fmt(r.vencidas));
+      partes.push(r.vencidas);
+    }
+
+    if (r.despido) {
+      if (r.indemSinPrueba) {
+        nota += "No se calculó indemnización porque tienes menos de 3 meses de servicio y la indemnización procede superado el periodo de prueba, que normalmente es de 3 meses. ";
+      } else if (motivo === "despido_ind") {
+        html += linea(n++ + ". Indemnización por despido arbitrario", r.indem,
+          "1.5 × remuneración computable × (años + meses ÷ 12 + días ÷ 360), con tope de 12 remuneraciones",
+          "1.5 × " + fmt(r.rc) + " × (" + r.indemAnios + " + " + r.indemMeses + " ÷ 12 + " + r.indemDias + " ÷ 360) = " + fmt(r.indem),
+          r.indemTope ? "Se aplicó el tope de 12 remuneraciones (" + fmt(r.rc) + " × 12)." : "");
+        partes.push(r.indem);
+      } else {
+        html += linea(n++ + ". Indemnización por despido arbitrario", r.indem,
+          "1.5 × remuneración computable × (meses + días ÷ 30 que faltaban hasta el vencimiento), con tope de 12 remuneraciones",
+          "1.5 × " + fmt(r.rc) + " × (" + r.restante.meses + " + " + r.restante.dias + " ÷ 30) = " + fmt(r.indem),
+          r.indemTope ? "Se aplicó el tope de 12 remuneraciones (" + fmt(r.rc) + " × 12)." : "Faltaban " + txtTiempo(r.restante) + " para el vencimiento de tu contrato.");
+        partes.push(r.indem);
+      }
+    }
+
+    var suma = partes.map(function (x) { return x < 0 ? "− " + fmt(-x) : fmt(x); }).join(" + ").replace(/\+ −/g, "−");
+    html += '<div class="linea total"><span>' + n + '. Total a recibir (bruto)</span><span class="puntos"></span><span class="monto">' + fmt(r.total) + '</span></div>' +
+            '<p class="detalle"><b>' + suma + ' = ' + fmt(r.total) + '</b></p>';
+
+    if (r.ultGratEstimada) nota += "Para la CTS estimamos que tu última gratificación fue igual a tu remuneración computable. ";
+    if (!r.unMes) nota += "Con menos de un mes completo de servicios no corresponden CTS ni vacaciones truncas. ";
+    nota += "No incluye el sueldo de los días trabajados del último mes ni pagos pendientes como horas extra. Los montos son brutos y pueden tener descuentos. Tu empleador debe pagarte dentro de las 48 horas posteriores al cese. Es una estimación referencial, no asesoría legal.";
+
+    $("pasos").innerHTML = html;
+    $("rGran").textContent = fmt(r.total);
+    $("rNota").textContent = nota;
+    $("resultado").hidden = false;
+
+    var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $("resultado").scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "start" });
+  });
+})();
+</script>
+</body>
+</html>

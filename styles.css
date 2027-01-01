@@ -38,8 +38,7 @@ a.tool:hover{border-left-color:var(--mark);background:#fbfcfd}
 @media(max-width:620px){.grid{grid-template-columns:1fr}.panel{padding:20px 16px}}
 label{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
 .hint{display:block;font-weight:400;color:var(--slate);font-size:.82rem;margin-top:4px}
-input[type=number],select{width:100%;padding:11px 12px;font:inherit;color:var(--ink);background:#fff;border:1px solid #aebbc9;border-radius:6px}
-:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+input[type=number],input[type=date],select{width:100%;padding:11px 12px;font:inherit;color:var(--ink);background:#fff;border:1px solid #aebbc9;border-radius:6px}
 .check{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;padding:11px 12px;border:1px solid #aebbc9;border-radius:6px;cursor:pointer}
 .check input{width:18px;height:18px;accent-color:var(--ink);flex:none}
 .btn{font:inherit;font-weight:700;background:var(--ink);color:#fff;border:0;border-radius:6px;padding:13px 24px;cursor:pointer}
