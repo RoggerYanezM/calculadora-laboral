@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de utilidades en Perú 2027: cuánto te toca</title>
+<meta name="description" content="Calcula tu reparto de utilidades en Perú por días laborados y remuneraciones. Ves la fórmula con tus propios números. Gratis.">
+<link rel="canonical" href="https://roggeryanezm.github.io/calculadora-laboral/utilidades.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="Calculadora de utilidades en Perú 2027">
+<meta property="og:description" content="Reparto de utilidades por días y remuneraciones, paso a paso.">
+<meta name="theme-color" content="#12263a">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Calcula Laboral</a>
+    <p class="crumb"><a href="index.html">← Todas las calculadoras</a></p>
+    <h1>Calculadora de utilidades en Perú</h1>
+    <p>Calcula tu parte del reparto de utilidades de tu empresa. Verás la fórmula con los números que escribiste.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="panel" aria-labelledby="t-form">
+    <h2 id="t-form" style="margin:0 0 6px;font-size:1.2rem">Datos de tu empresa y tuyos</h2>
+    <p class="hint" style="margin:0 0 16px">Los datos de la empresa suelen figurar en la hoja de liquidación de utilidades.</p>
+    <form id="form" novalidate>
+      <p id="error" class="err" role="alert" hidden></p>
+      <div class="grid">
+        <div class="full">
+          <label for="sector">Actividad de tu empresa</label>
+          <select id="sector">
+            <option value="0.10">Pesca, telecomunicaciones o industria (10%)</option>
+            <option value="0.08">Minería, comercio o restaurantes (8%)</option>
+            <option value="0.05" selected>Otras actividades (5%)</option>
+          </select>
+        </div>
+        <div>
+          <label for="renta">Renta anual de la empresa antes de impuestos (S/)</label>
+          <input id="renta" type="number" inputmode="decimal" min="0" step="any" required>
+        </div>
+        <div>
+          <label for="totDias">Días laborados por todos los trabajadores</label>
+          <input id="totDias" type="number" inputmode="decimal" min="0" step="any" required>
+        </div>
+        <div>
+          <label for="totRem">Remuneraciones anuales de todos (S/)</label>
+          <input id="totRem" type="number" inputmode="decimal" min="0" step="any" required>
+        </div>
+        <div>
+          <label for="misDias">Tus días laborados en el año</label>
+          <input id="misDias" type="number" inputmode="decimal" min="0" step="any" required>
+        </div>
+        <div>
+          <label for="miRem">Tu remuneración total del año (S/)</label>
+          <input id="miRem" type="number" inputmode="decimal" min="0" step="any" required>
+        </div>
+        <div>
+          <label for="mensual">Tu sueldo mensual al 31 de diciembre (S/)</label>
+          <input id="mensual" type="number" inputmode="decimal" min="0" step="any" required>
+          <span class="hint">Se usa para el tope de 18 sueldos.</span>
+        </div>
+      </div>
+      <p style="margin:22px 0 0"><button class="btn" type="submit">Calcular mis utilidades</button></p>
+    </form>
+  </section>
+
+  <section id="resultado" class="boleta" aria-live="polite" hidden>
+    <h2>Tus utilidades</h2>
+    <p class="gran"><span>Total (bruto)</span><strong id="rGran"></strong></p>
+    <h3>Cómo se calculó, con tus números</h3>
+    <div id="pasos"></div>
+    <p class="nota" id="rNota"></p>
+  </section>
+
+  <article class="panel">
+    <h2>¿Cómo se reparten las utilidades?</h2>
+    <p>Las empresas con más de 20 trabajadores que generan rentas de tercera categoría reparten un porcentaje de su renta según su actividad. La mitad se distribuye por días laborados y la otra mitad por remuneraciones.</p>
+    <p class="formula">Tope por trabajador = 18 sueldos mensuales</p>
+    <p>Esta calculadora no cubre el sector agrario, que tiene reglas propias.</p>
+  </article>
+</main>
+
+<footer class="wrap">
+  <p>Estimación referencial, no es asesoría legal. Última revisión: <span class="revisado"></span>. Para un caso especial, consulta con un abogado laboralista o con SUNAFIL.</p>
+</footer>
+
+<script src="common.js"></script>
+<script>
+(function () {
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = $("error");
+    function falla(msg, campo) { err.textContent = msg; err.hidden = false; $("resultado").hidden = true; $(campo).focus(); }
+
+    var ids = ["renta", "totDias", "totRem", "misDias", "miRem", "mensual"], v = {};
+    for (var i = 0; i < ids.length; i++) {
+      v[ids[i]] = parseFloat($(ids[i]).value);
+      if (!(v[ids[i]] > 0)) return falla("Completa todos los campos con montos mayores que 0.", ids[i]);
+    }
+    if (v.misDias > 366) return falla("Tus días no pueden pasar de 366.", "misDias");
+    if (v.misDias > v.totDias) return falla("Tus días no pueden superar los de todos los trabajadores.", "misDias");
+    if (v.miRem > v.totRem) return falla("Tu remuneración no puede superar la de todos los trabajadores.", "miRem");
+    err.hidden = true;
+
+    var tasa = parseFloat($("sector").value);
+    var bolsa = r2(v.renta * tasa);
+    var mitad = r2(bolsa / 2);
+    var porDias = r2(mitad / v.totDias * v.misDias);
+    var porRem = r2(mitad / v.totRem * v.miRem);
+    var suma = r2(porDias + porRem);
+    var tope = r2(v.mensual * 18);
+    var total = Math.min(suma, tope);
+
+    var html = "";
+    html += linea("1. Monto a repartir", bolsa, "Renta anual × " + pct(tasa),
+      fmt(v.renta) + " × " + pct(tasa) + " = " + fmt(bolsa));
+    html += linea("2. Por días laborados", porDias, "50% ÷ días de todos × tus días",
+      fmt(mitad) + " ÷ " + v.totDias + " × " + v.misDias + " = " + fmt(porDias));
+    html += linea("3. Por remuneraciones", porRem, "50% ÷ remuneraciones de todos × la tuya",
+      fmt(mitad) + " ÷ " + fmt(v.totRem) + " × " + fmt(v.miRem) + " = " + fmt(porRem));
+    html += '<div class="linea total"><span>4. Total (bruto)</span><span class="puntos"></span><span class="monto">' + fmt(total) + '</span></div>' +
+            '<p class="detalle"><b>' + fmt(porDias) + ' + ' + fmt(porRem) + ' = ' + fmt(suma) + '</b></p>';
+
+    $("pasos").innerHTML = html;
+    $("rGran").textContent = fmt(total);
+    $("rNota").textContent = (suma > tope ? "Se aplicó el tope de 18 sueldos (" + fmt(tope) + "). " : "") +
+      "Puede descontarse renta de quinta categoría. Es una estimación referencial, no asesoría legal.";
+    $("resultado").hidden = false;
+
+    var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $("resultado").scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "start" });
+  });
+})();
+</script>
+</body>
+</html>
