@@ -5,7 +5,7 @@ var CONFIG = {
   ASIG_PCT: 0.10,       // Asignación familiar = 10% de la RMV
   BONO_ESSALUD: 0.09,   // Bonificación extraordinaria con EsSalud (Ley 30334)
   BONO_EPS: 0.0675,     // Bonificación extraordinaria con EPS
-  REVISADO: "diciembre de 2026"
+  REVISADO: "diciembre de 2027"
 };
 
 var $ = function (id) { return document.getElementById(id); };

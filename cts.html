@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de CTS en Perú 2027: depósito de mayo y noviembre</title>
+<meta name="description" content="Calcula tu depósito de CTS en Perú con el sexto de la gratificación. Ves la fórmula con tus propios números. Gratis.">
+<link rel="canonical" href="https://roggeryanezm.github.io/calculadora-laboral/cts.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="Calculadora de CTS en Perú 2027">
+<meta property="og:description" content="Depósito de CTS de mayo o noviembre, paso a paso y con tus números.">
+<meta name="theme-color" content="#12263a">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Calcula Laboral</a>
+    <p class="crumb"><a href="index.html">← Todas las calculadoras</a></p>
+    <h1>Calculadora de CTS en Perú</h1>
+    <p>Calcula tu depósito de mayo o noviembre. Verás la fórmula con los números que escribiste.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="panel" aria-labelledby="t-form">
+    <h2 id="t-form" style="margin:0 0 16px;font-size:1.2rem">Tus datos</h2>
+    <form id="form" novalidate>
+      <p id="error" class="err" role="alert" hidden></p>
+      <div class="grid">
+        <div>
+          <label for="periodo">Depósito de</label>
+          <select id="periodo">
+            <option value="may">Mayo (noviembre a abril)</option>
+            <option value="nov">Noviembre (mayo a octubre)</option>
+          </select>
+        </div>
+        <div>
+          <label for="regimen">Régimen de tu empresa</label>
+          <select id="regimen">
+            <option value="general">Régimen general</option>
+            <option value="pequena">Pequeña empresa (REMYPE)</option>
+            <option value="micro">Microempresa (REMYPE)</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="sueldo">Sueldo básico mensual (S/)</label>
+          <input id="sueldo" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 2000" required>
+        </div>
+        <div class="full">
+          <label class="check"><input id="asig" type="checkbox"><span id="asigTxt">Recibo asignación familiar</span></label>
+        </div>
+        <div>
+          <label for="variables">Pagos variables del semestre (S/)</label>
+          <input id="variables" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+          <span class="hint">Comisiones, horas extra u otros pagos regulares.</span>
+        </div>
+        <div>
+          <label for="mesesVar">¿En cuántos meses los cobraste?</label>
+          <select id="mesesVar">
+            <option value="0">0 (no cobro variables)</option>
+            <option value="1">1 mes</option><option value="2">2 meses</option>
+            <option value="3">3 meses</option><option value="4">4 meses</option>
+            <option value="5">5 meses</option><option value="6">6 meses</option>
+          </select>
+          <span class="hint">Cuentan si los cobraste al menos 3 meses.</span>
+        </div>
+        <div class="full">
+          <label for="grat">Gratificación recibida en el semestre, sin la bonificación (S/)</label>
+          <input id="grat" type="number" inputmode="decimal" min="0" step="any" placeholder="Opcional">
+          <span class="hint">Para mayo, la de diciembre; para noviembre, la de julio. En blanco, la estimamos. Si no recibiste, escribe 0.</span>
+        </div>
+        <div>
+          <label for="meses">Meses completos en el semestre</label>
+          <select id="meses">
+            <option value="6" selected>6 meses</option>
+            <option value="5">5 meses</option><option value="4">4 meses</option>
+            <option value="3">3 meses</option><option value="2">2 meses</option>
+            <option value="1">1 mes</option><option value="0">0 meses</option>
+          </select>
+        </div>
+        <div>
+          <label for="dias">Días adicionales</label>
+          <input id="dias" type="number" inputmode="numeric" min="0" max="29" step="1" placeholder="0">
+        </div>
+      </div>
+      <p style="margin:22px 0 0"><button class="btn" type="submit">Calcular mi CTS</button></p>
+    </form>
+  </section>
+
+  <section id="resultado" class="boleta" aria-live="polite" hidden>
+    <h2 id="rTitulo">Tu CTS</h2>
+    <p class="sub" id="rSub"></p>
+    <p class="gran"><span>Depósito estimado</span><strong id="rGran"></strong></p>
+    <h3>Cómo se calculó, con tus números</h3>
+    <div id="pasos"></div>
+    <p class="nota" id="rNota"></p>
+  </section>
+
+  <article class="panel">
+    <h2>¿Cómo se calcula la CTS?</h2>
+    <p>La CTS se deposita dos veces al año: hasta el 15 de mayo y hasta el 15 de noviembre. La remuneración computable incluye tu sueldo, la asignación familiar, el promedio de pagos variables regulares y un sexto de la gratificación del semestre.</p>
+    <p class="formula">CTS = base ÷ 12 × meses + base ÷ 360 × días</p>
+    <p>En la pequeña empresa inscrita en el REMYPE corresponden 15 remuneraciones diarias por año, con un tope de 90. La microempresa no tiene CTS.</p>
+  </article>
+</main>
+
+<footer class="wrap">
+  <p>Estimación referencial, no es asesoría legal. Remuneración mínima vital usada: <span class="rmv"></span>. Última revisión: <span class="revisado"></span>. Para un caso especial, consulta con un abogado laboralista o con SUNAFIL.</p>
+</footer>
+
+<script src="common.js"></script>
+<script>
+(function () {
+  $("asigTxt").textContent = "Recibo asignación familiar (" + fmt(ASIG) + " al mes)";
+
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = $("error");
+    function falla(msg, campo) { err.textContent = msg; err.hidden = false; $(campo).focus(); }
+
+    var may = $("periodo").value === "may";
+    var regimen = $("regimen").value;
+    var sueldo = parseFloat($("sueldo").value);
+    var varTotal = parseFloat($("variables").value) || 0;
+    var mesesVar = parseInt($("mesesVar").value, 10);
+    var meses = parseInt($("meses").value, 10);
+    var dias = parseFloat($("dias").value) || 0;
+    var gratTxt = $("grat").value;
+
+    if (!(sueldo > 0)) return falla("Escribe tu sueldo básico mensual. Debe ser mayor que 0.", "sueldo");
+    if (varTotal < 0) return falla("Los pagos variables no pueden ser negativos.", "variables");
+    if (parseFloat(gratTxt) < 0) return falla("La gratificación no puede ser negativa.", "grat");
+    if (dias < 0 || dias > 29 || dias % 1 !== 0) return falla("Los días deben ser un número entero de 0 a 29.", "dias");
+    if (meses === 6 && dias > 0) return falla("Con 6 meses completos no hay días adicionales.", "dias");
+    err.hidden = true;
+
+    $("rTitulo").textContent = "CTS de " + (may ? "mayo" : "noviembre");
+    $("rSub").textContent = "Semestre de " + (may ? "noviembre a abril" : "mayo a octubre") + " · meses: " + meses + " · días: " + dias;
+
+    var html = "", nota = "", total = 0;
+
+    if (regimen === "micro") {
+      html = '<p class="detalle">En la microempresa inscrita en el REMYPE no corresponde CTS, salvo acuerdo con tu empresa.</p>';
+    } else {
+      var pequena = regimen === "pequena";
+      var usaVar = varTotal > 0 && mesesVar >= 3;
+      var varProm = usaVar ? r2(varTotal / 6) : 0;
+      var asigVal = $("asig").checked ? ASIG : 0;
+      var remu = r2(sueldo + asigVal + varProm);
+      var estimada = gratTxt === "";
+      var grat = estimada ? r2((pequena ? remu * 0.5 : remu) * meses / 6) : parseFloat(gratTxt);
+      var sexto = r2(grat / 6);
+      var base = r2(remu + sexto);
+      var completa = r2(base * meses / 12 + base * dias / 360);
+      total = pequena ? r2(completa * 0.5) : completa;
+      var n = 1;
+
+      html += linea(n++ + ". Remuneración del mes", remu,
+        "Sueldo básico + asignación familiar + (variables ÷ 6)",
+        fmt(sueldo) + " + " + fmt(asigVal) + " + " + fmt(varProm) + " = " + fmt(remu));
+      html += linea(n++ + ". Sexto de la gratificación", sexto,
+        "Gratificación del semestre ÷ 6",
+        fmt(grat) + " ÷ 6 = " + fmt(sexto));
+      html += linea(n++ + ". Base de cálculo", base,
+        "Remuneración del mes + sexto de la gratificación",
+        fmt(remu) + " + " + fmt(sexto) + " = " + fmt(base));
+      html += linea(n++ + ". CTS del periodo", completa,
+        "Base ÷ 12 × meses + base ÷ 360 × días",
+        fmt(base) + " ÷ 12 × " + meses + " + " + fmt(base) + " ÷ 360 × " + dias + " = " + fmt(completa));
+      if (pequena) {
+        html += linea(n++ + ". CTS en pequeña empresa", total,
+          "CTS × 50% (15 remuneraciones diarias por año)",
+          fmt(completa) + " × 50% = " + fmt(total));
+        nota += "En la pequeña empresa el tope acumulado es de 90 remuneraciones diarias; esta calculadora no lo controla. ";
+      }
+      html += '<div class="linea total"><span>' + n + '. Depósito estimado</span><span class="puntos"></span><span class="monto">' + fmt(total) + '</span></div>';
+
+      if (estimada) nota += "Estimamos la gratificación según tu remuneración y tus meses completos. ";
+      if (varTotal > 0 && !usaVar) nota += "Los pagos variables no se incluyeron porque los cobraste en menos de 3 meses. ";
+      if (meses === 0) nota += "Solo corresponde si ya cumpliste al menos un mes en la empresa. ";
+    }
+
+    $("pasos").innerHTML = html;
+    $("rGran").textContent = fmt(total);
+    $("rNota").textContent = nota + "Es una estimación referencial, no asesoría legal.";
+    $("resultado").hidden = false;
+
+    var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $("resultado").scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "start" });
+  });
+})();
+</script>
+</body>
+</html>
