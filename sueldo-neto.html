@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de sueldo neto en Perú 2027: AFP, ONP y quinta categoría</title>
+<meta name="description" content="Calcula tu sueldo neto en Perú con descuentos de AFP u ONP y renta de quinta. Ves la fórmula con tus propios números. Gratis.">
+<link rel="canonical" href="https://roggeryanezm.github.io/calculadora-laboral/sueldo-neto.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="Calculadora de sueldo neto en Perú 2027">
+<meta property="og:description" content="Descuentos de AFP u ONP y renta de quinta, paso a paso.">
+<meta name="theme-color" content="#12263a">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Calcula Laboral</a>
+    <p class="crumb"><a href="index.html">← Todas las calculadoras</a></p>
+    <h1>Calculadora de sueldo neto en Perú</h1>
+    <p>Calcula cuánto recibes al mes después de los descuentos. Verás la fórmula con los números que escribiste.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="panel" aria-labelledby="t-form">
+    <h2 id="t-form" style="margin:0 0 16px;font-size:1.2rem">Tus datos</h2>
+    <form id="form" novalidate>
+      <p id="error" class="err" role="alert" hidden></p>
+      <div class="grid">
+        <div>
+          <label for="sueldo">Sueldo básico mensual (S/)</label>
+          <input id="sueldo" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 3000" required>
+        </div>
+        <div>
+          <label for="salud">Tu seguro de salud</label>
+          <select id="salud">
+            <option value="essalud">EsSalud</option>
+            <option value="eps">EPS</option>
+          </select>
+        </div>
+        <div>
+          <label for="pension">Tu sistema de pensiones</label>
+          <select id="pension">
+            <option value="onp">ONP</option>
+            <option value="habitat">AFP Habitat</option>
+            <option value="integra">AFP Integra</option>
+            <option value="prima">AFP Prima</option>
+            <option value="profuturo">AFP Profuturo</option>
+          </select>
+        </div>
+        <div>
+          <label for="comision">Comisión de tu AFP</label>
+          <select id="comision">
+            <option value="flujo">Sobre el sueldo (flujo)</option>
+            <option value="mixta">Sobre el saldo (mixta)</option>
+          </select>
+          <span class="hint">No aplica si estás en la ONP.</span>
+        </div>
+        <div class="full">
+          <label class="check"><input id="asig" type="checkbox"><span id="asigTxt">Recibo asignación familiar</span></label>
+        </div>
+      </div>
+      <p style="margin:22px 0 0"><button class="btn" type="submit">Calcular mi sueldo neto</button></p>
+    </form>
+  </section>
+
+  <section id="resultado" class="boleta" aria-live="polite" hidden>
+    <h2>Tu sueldo neto</h2>
+    <p class="gran"><span>Recibes al mes (aprox.)</span><strong id="rGran"></strong></p>
+    <h3>Cómo se calculó, con tus números</h3>
+    <div id="pasos"></div>
+    <p class="nota" id="rNota"></p>
+  </section>
+
+  <article class="panel">
+    <h2>¿Qué se descuenta de tu sueldo?</h2>
+    <p>Si estás en la ONP, se descuenta el 13%. En una AFP se descuenta el 10% para tu fondo, la prima del seguro y, si tu comisión es por flujo, la comisión de la AFP.</p>
+    <p>La renta de quinta categoría se aplica a lo que ganas al año por encima de 7 UIT, con tasas de 8% a 30%.</p>
+  </article>
+</main>
+
+<footer class="wrap">
+  <p>Estimación referencial, no es asesoría legal ni tributaria. UIT 2027: S/ 5,700. Comisiones AFP de diciembre de 2026. Última revisión: <span class="revisado"></span>.</p>
+</footer>
+
+<script src="common.js"></script>
+<script>
+(function () {
+  // Revisa estas tasas en la SBS y la SUNAT cuando cambien.
+  var UIT = 5700, ONP = 0.13, APORTE = 0.10, PRIMA = 0.0137;
+  var FLUJO = { habitat: 0.0147, integra: 0.0155, prima: 0.0160, profuturo: 0.0169 };
+  var TRAMOS = [[5, 0.08], [20, 0.14], [35, 0.17], [45, 0.20], [Infinity, 0.30]];
+
+  function impuestoAnual(renta) {
+    var imp = 0, desde = 0;
+    TRAMOS.forEach(function (t) {
+      var hasta = t[0] * UIT;
+      if (renta > desde) imp += (Math.min(renta, hasta) - desde) * t[1];
+      desde = hasta;
+    });
+    return r2(imp);
+  }
+
+  $("asigTxt").textContent = "Recibo asignación familiar (" + fmt(ASIG) + " al mes)";
+
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = $("error");
+    var sueldo = parseFloat($("sueldo").value);
+    if (!(sueldo > 0)) {
+      err.textContent = "Escribe tu sueldo básico mensual. Debe ser mayor que 0.";
+      err.hidden = false;
+      $("resultado").hidden = true;
+      $("sueldo").focus();
+      return;
+    }
+    err.hidden = true;
+
+    var asigVal = $("asig").checked ? ASIG : 0;
+    var bruto = r2(sueldo + asigVal);
+    var pension = $("pension").value;
+    var tasa, detalle, nota = "";
+
+    if (pension === "onp") {
+      tasa = ONP;
+      detalle = "ONP 13%";
+    } else {
+      var com = $("comision").value === "flujo" ? FLUJO[pension] : 0;
+      tasa = APORTE + PRIMA + com;
+      detalle = "Aporte 10% + seguro " + pct(PRIMA) + " + comisión " + pct(com);
+      if (bruto > 12000) nota += "El seguro de la AFP tiene un tope de remuneración que esta calculadora no aplica. ";
+      if (com === 0) nota += "La comisión sobre saldo se cobra de tu fondo, no de tu sueldo. ";
+    }
+    var desc = r2(bruto * tasa);
+
+    var bono = $("salud").value === "eps" ? CONFIG.BONO_EPS : CONFIG.BONO_ESSALUD;
+    var anual = r2(bruto * 14 + bruto * 2 * bono);
+    var afecta = r2(Math.max(0, anual - 7 * UIT));
+    var imp = impuestoAnual(afecta);
+    var ret = r2(imp / 12);
+    var neto = r2(bruto - desc - ret);
+
+    var html = "";
+    html += linea("1. Sueldo bruto", bruto, "Sueldo básico + asignación familiar",
+      fmt(sueldo) + " + " + fmt(asigVal) + " = " + fmt(bruto));
+    html += linea("2. Descuento de pensión", desc, detalle,
+      fmt(bruto) + " × " + pct(tasa) + " = " + fmt(desc));
+    html += linea("3. Ingreso anual proyectado", anual, "12 sueldos + 2 gratificaciones + sus bonificaciones",
+      fmt(bruto) + " × 14 + " + fmt(bruto) + " × 2 × " + pct(bono) + " = " + fmt(anual));
+    html += linea("4. Renta de quinta del año", imp, "Escala de 8% a 30% sobre lo que pasa de 7 UIT",
+      "Monto afecto: " + fmt(afecta));
+    html += linea("5. Retención mensual promedio", ret, "Impuesto anual ÷ 12",
+      fmt(imp) + " ÷ 12 = " + fmt(ret));
+    html += '<div class="linea total"><span>6. Sueldo neto</span><span class="puntos"></span><span class="monto">' + fmt(neto) + '</span></div>' +
+            '<p class="detalle"><b>' + fmt(bruto) + ' − ' + fmt(desc) + ' − ' + fmt(ret) + ' = ' + fmt(neto) + '</b></p>';
+
+    $("pasos").innerHTML = html;
+    $("rGran").textContent = fmt(neto);
+    $("rNota").textContent = nota + "La retención real de tu empresa puede variar de un mes a otro. No incluye horas extra, utilidades, otros descuentos ni gastos deducibles. Es una estimación referencial.";
+    $("resultado").hidden = false;
+
+    var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $("resultado").scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "start" });
+  });
+})();
+</script>
+</body>
+</html>
