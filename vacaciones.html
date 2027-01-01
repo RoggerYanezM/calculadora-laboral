@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de vacaciones en Perú 2027: pago y vacaciones truncas</title>
+<meta name="description" content="Calcula el pago de tus vacaciones y tus vacaciones truncas en Perú. Ves la fórmula con tus propios números. Gratis.">
+<link rel="canonical" href="https://roggeryanezm.github.io/calculadora-laboral/vacaciones.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="Calculadora de vacaciones en Perú 2027">
+<meta property="og:description" content="Pago de vacaciones y vacaciones truncas, paso a paso.">
+<meta name="theme-color" content="#12263a">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Calcula Laboral</a>
+    <p class="crumb"><a href="index.html">← Todas las calculadoras</a></p>
+    <h1>Calculadora de vacaciones en Perú</h1>
+    <p>Calcula el pago de tus días de vacaciones o tus vacaciones truncas. Verás la fórmula con los números que escribiste.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="panel" aria-labelledby="t-form">
+    <h2 id="t-form" style="margin:0 0 16px;font-size:1.2rem">Tus datos</h2>
+    <form id="form" novalidate>
+      <p id="error" class="err" role="alert" hidden></p>
+      <div class="grid">
+        <div>
+          <label for="tipo">Qué quieres calcular</label>
+          <select id="tipo">
+            <option value="goce">Pago de días de vacaciones</option>
+            <option value="truncas">Vacaciones truncas (al dejar el trabajo)</option>
+          </select>
+        </div>
+        <div>
+          <label for="regimen">Régimen de tu empresa</label>
+          <select id="regimen">
+            <option value="general">Régimen general (30 días)</option>
+            <option value="mype">Micro o pequeña empresa REMYPE (15 días)</option>
+          </select>
+        </div>
+        <div>
+          <label for="sueldo">Sueldo básico mensual (S/)</label>
+          <input id="sueldo" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 2000" required>
+        </div>
+        <div>
+          <label for="variables">Promedio mensual de pagos variables (S/)</label>
+          <input id="variables" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+          <span class="hint">Solo si los cobraste en al menos 3 de los últimos 6 meses.</span>
+        </div>
+        <div class="full">
+          <label class="check"><input id="asig" type="checkbox"><span id="asigTxt">Recibo asignación familiar</span></label>
+        </div>
+        <div class="full" id="goceWrap">
+          <label for="gozar">Días de vacaciones a pagar</label>
+          <input id="gozar" type="number" inputmode="numeric" min="1" step="1" placeholder="Ej. 15">
+        </div>
+        <div id="mesesWrap" hidden>
+          <label for="meses">Meses completos desde tu último aniversario</label>
+          <input id="meses" type="number" inputmode="numeric" min="0" max="11" step="1" placeholder="0">
+        </div>
+        <div id="diasWrap" hidden>
+          <label for="dias">Días adicionales</label>
+          <input id="dias" type="number" inputmode="numeric" min="0" max="29" step="1" placeholder="0">
+        </div>
+      </div>
+      <p style="margin:22px 0 0"><button class="btn" type="submit">Calcular mis vacaciones</button></p>
+    </form>
+  </section>
+
+  <section id="resultado" class="boleta" aria-live="polite" hidden>
+    <h2>Tus vacaciones</h2>
+    <p class="gran"><span>Total (bruto)</span><strong id="rGran"></strong></p>
+    <h3>Cómo se calculó, con tus números</h3>
+    <div id="pasos"></div>
+    <p class="nota" id="rNota"></p>
+  </section>
+
+  <article class="panel">
+    <h2>¿Cómo se calculan las vacaciones?</h2>
+    <p>En el régimen general corresponden 30 días por cada año de trabajo, si cumples el mínimo de días laborados que exige la ley. En la micro y pequeña empresa inscrita en el REMYPE son 15 días.</p>
+    <p class="formula">Pago = remuneración ÷ 30 × días de vacaciones</p>
+    <p>Si dejas el trabajo antes de completar el año, te pagan las vacaciones truncas por los meses y días trabajados, siempre que tengas al menos un mes de servicios.</p>
+  </article>
+</main>
+
+<footer class="wrap">
+  <p>Estimación referencial, no es asesoría legal. Última revisión: <span class="revisado"></span>. Para un caso especial, consulta con un abogado laboralista o con SUNAFIL.</p>
+</footer>
+
+<script src="common.js"></script>
+<script>
+(function () {
+  $("asigTxt").textContent = "Recibo asignación familiar (" + fmt(ASIG) + " al mes)";
+
+  $("tipo").addEventListener("change", function () {
+    var t = $("tipo").value === "truncas";
+    $("goceWrap").hidden = t;
+    $("mesesWrap").hidden = !t;
+    $("diasWrap").hidden = !t;
+    $("resultado").hidden = true;
+  });
+
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = $("error");
+    function falla(msg, campo) { err.textContent = msg; err.hidden = false; $("resultado").hidden = true; $(campo).focus(); }
+    function entero(n, min, max) { return n % 1 === 0 && n >= min && n <= max; }
+
+    var truncas = $("tipo").value === "truncas";
+    var mype = $("regimen").value === "mype";
+    var sueldo = parseFloat($("sueldo").value);
+    var variables = parseFloat($("variables").value) || 0;
+
+    if (!(sueldo > 0)) return falla("Escribe tu sueldo básico mensual. Debe ser mayor que 0.", "sueldo");
+    if (variables < 0) return falla("Los pagos variables no pueden ser negativos.", "variables");
+
+    var gozar = parseFloat($("gozar").value);
+    var meses = parseFloat($("meses").value) || 0;
+    var dias = parseFloat($("dias").value) || 0;
+    var maxDias = mype ? 15 : 30;
+    if (!truncas && !entero(gozar, 1, maxDias)) return falla("Escribe los días de vacaciones, de 1 a " + maxDias + ".", "gozar");
+    if (truncas && !entero(meses, 0, 11)) return falla("Los meses deben ser de 0 a 11.", "meses");
+    if (truncas && !entero(dias, 0, 29)) return falla("Los días deben ser de 0 a 29.", "dias");
+    err.hidden = true;
+
+    var asigVal = $("asig").checked ? ASIG : 0;
+    var remu = r2(sueldo + asigVal + variables);
+    var html = "", total = 0, nota = "";
+
+    html += linea("1. Remuneración computable", remu,
+      "Sueldo básico + asignación familiar + promedio de variables",
+      fmt(sueldo) + " + " + fmt(asigVal) + " + " + fmt(variables) + " = " + fmt(remu));
+
+    if (!truncas) {
+      total = r2(remu / 30 * gozar);
+      html += linea("2. Pago de vacaciones", total,
+        "Remuneración computable ÷ 30 × días",
+        fmt(remu) + " ÷ 30 × " + gozar + " = " + fmt(total));
+    } else {
+      var anual = mype ? r2(remu * 0.5) : remu;
+      total = r2(anual / 12 * meses + anual / 360 * dias);
+      if (mype) {
+        html += linea("2. Vacaciones de un año (15 días)", anual,
+          "Remuneración computable × 50%",
+          fmt(remu) + " × 50% = " + fmt(anual));
+      }
+      html += linea((mype ? "3" : "2") + ". Vacaciones truncas", total,
+        "Vacaciones de un año ÷ 12 × meses + vacaciones de un año ÷ 360 × días",
+        fmt(anual) + " ÷ 12 × " + meses + " + " + fmt(anual) + " ÷ 360 × " + dias + " = " + fmt(total));
+      if (meses === 0) nota += "Solo corresponde si ya cumpliste al menos un mes en la empresa. ";
+    }
+
+    $("pasos").innerHTML = html;
+    $("rGran").textContent = fmt(total);
+    $("rNota").textContent = nota + "No incluye la indemnización por vacaciones no gozadas a tiempo. El monto es bruto y puede tener descuentos. Es una estimación referencial, no asesoría legal.";
+    $("resultado").hidden = false;
+
+    var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $("resultado").scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "start" });
+  });
+})();
+</script>
+</body>
+</html>
